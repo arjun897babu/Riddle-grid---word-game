@@ -1,0 +1,1 @@
+export const keyWordREGEX = /^[a-z]$/i
