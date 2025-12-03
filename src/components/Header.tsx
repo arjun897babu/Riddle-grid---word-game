@@ -1,7 +1,8 @@
 import { motion } from "motion/react"
 import { buttonVariants } from "../constant"
 import { useState } from "react"
-import Modal from "./Modal"
+import Modal from "./modal/Modal"
+import HowToPlay from "./HowToPlay";
 export default function Header() {
     const [isOpen, setIsOpen] = useState(false);
     const setIsOpenCB = () => setIsOpen((prev) => !prev);
@@ -27,7 +28,11 @@ export default function Header() {
 
             {
                 isOpen &&
-                <Modal isOpen={isOpen} setIsOpenCB={setIsOpenCB} />
+                <Modal
+                    isOpen={isOpen}
+                >
+                    <HowToPlay setIsOpenCB={setIsOpenCB} />
+                </Modal>
             }
         </>
     )

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import Coloumn from "./Coloumn";
 import { wordLength, words } from "../constant";
 import { keyWordREGEX } from "../helper";
+import Modal from "./modal/Modal";
+import GameOver from "./GameOver";
 
 export default function Rows() {
 
@@ -11,55 +13,64 @@ export default function Rows() {
     const [guesses, setGuesses] = useState(Array(6).fill(null));
 
     const [currentGuesses, setCurrentGuesses] = useState('');
-    const [gameOver, setGameOver] = useState(false)
+    const [gameOver, setGameOver] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const [isWin, setIsWin] = useState(false);
 
 
 
     useEffect(() => {
         const typeHandler = (event: globalThis.KeyboardEvent) => {
+            if (gameOver) return;
 
-            const key = event.key
+            const key = event.key;
 
-            if (key == 'Enter') {
-                if (currentGuesses.length !== wordLength) return
-                const isGameOver = word === currentGuesses;
-
-                if (isGameOver) {
-                    setGameOver(true);
-                }
+            if (key === "Enter") {
+                if (currentGuesses.length !== wordLength) return;
 
                 setGuesses(prev => {
                     const next = [...prev];
                     const index = next.findIndex(val => val == null);
-                    if (index !== -1) {
-                        next[index] = currentGuesses;
+
+                    if (index === -1) return prev;
+
+                    next[index] = currentGuesses;
+
+
+                    if (word === currentGuesses) { //player won
+                        setIsWin(true);
+                        setGameOver(true);
+                        setIsOpen(true);
+                    } else if (index === guesses.length - 1) { // zero attempt left - game over
+                        setIsWin(false);
+                        setGameOver(true);
+                        setIsOpen(true);
                     }
+
                     return next;
                 });
 
                 setCurrentGuesses("");
                 return;
+            }
 
-            } else if (key == 'Backspace') {
-                setCurrentGuesses((prev) => prev.slice(0, -1));
-                return
+            if (key === "Backspace") {
+                setCurrentGuesses(prev => prev.slice(0, -1));
+                return;
             }
 
             if (currentGuesses.length >= wordLength) return;
+            if (!keyWordREGEX.test(key)) return;
 
-            if (!keyWordREGEX.test(key)) return
-
-            setCurrentGuesses((prev) => prev + key);
+            setCurrentGuesses(prev => prev + key);
         };
 
-        window.addEventListener('keydown', typeHandler)
-
+        window.addEventListener("keydown", typeHandler);
         return () => {
-            window.removeEventListener('keydown', typeHandler)
-        }
+            window.removeEventListener("keydown", typeHandler);
+        };
+    }, [currentGuesses, word, gameOver]);
 
-
-    }, [currentGuesses, word, gameOver, guesses])
 
 
     const columnRender = (guess: string | null, index: number) => {
@@ -82,6 +93,21 @@ export default function Rows() {
                 guesses.map((guess, i) => (
                     columnRender(guess, i)
                 ))
+            }
+
+            {
+                gameOver &&
+                <Modal
+                    isOpen={isOpen}
+                >
+                    <GameOver
+                        attempts={guesses.filter(Boolean).length}
+                        isWin={isWin}
+                        word={word}
+                    />
+                </Modal>
+
+
             }
         </div>
     )

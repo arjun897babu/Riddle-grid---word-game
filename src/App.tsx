@@ -1,13 +1,13 @@
- 
+
 import Header from './components/Header';
-import Rows from './components/Rows'; 
+import Rows from './components/Rows';
 
 function App() {
- 
+
 
 
   return (
-    <main 
+    <main
       className='min-h-screen bg-neutral-950'>
       <Header />
       <div className="flex justify-center items-center ">

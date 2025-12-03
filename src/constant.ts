@@ -1,3 +1,5 @@
+import type { ReactElement } from "react";
+
 export const wordLength = 5
 export const words = [
     "ALBUM",
@@ -346,9 +348,17 @@ export interface IRows {
     guesses: string[] | null[],
     currentGuess: string
 }
+export interface IModalChildren {
+    setIsOpenCB: () => void;
+}
+export interface IGameOver {
+    isWin: boolean,
+    attempts: number,
+    word: string,
+}
 export interface IModal {
     isOpen: boolean,
-    setIsOpenCB: () => void
+    children: ReactElement
 }
 export interface IColoumn {
     guesse: string,
@@ -408,3 +418,33 @@ export const buttonVariants = {
         boxShadow: "0px 0px 0px #7CFF93",
     },
 };
+
+export const gameInfo = [
+    {
+        letter: 'T',
+        color: 'Green',
+        desc1: 'means the letter is in the word and in the',
+        desc2: 'correct spot',
+        className: 'bg-[#7CFF93]',
+        boxShadow: `shadow-[0_0_12px_#7CFF93]`
+
+    },
+    {
+        letter: 'T',
+        color: 'Yellow',
+        desc1: 'means the letter is in the word but in the',
+        desc2: 'wrong spot',
+        className: 'bg-[#FFE341]',
+        boxShadow: `shadow-[0_0_12px_#FFE341]`
+
+    },
+    {
+        letter: 'T',
+        color: 'Dark',
+        desc1: 'means the letter is',
+        desc2: 'not in the word',
+        className: 'bg-white/30',
+        boxShadow: `shadow-[0_0_12px_#ffffff30]`,
+    }
+
+]
